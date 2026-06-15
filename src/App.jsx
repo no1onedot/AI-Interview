@@ -9,6 +9,8 @@ import History from "./pages/History"
 import FAQ from "./pages/FAQ"
 import Login from "./pages/Login"
 import ScrollToTop from "./components/ScrollToTop"
+import AiInterview from "./pages/AiInterview"
+import InterviewResult from "./pages/InterviewResult"
 
 export default function App() {
     return (
@@ -22,6 +24,11 @@ export default function App() {
                 <Route path="/history" element={<History />} />
                 <Route path="/faq" element={<FAQ />} />
                 <Route path='/login' element={<Login />} />
+                <Route path="/interview-ai" element={<AiInterview />} />
+                <Route
+                    path="/interview/result/:sessionId"
+                    element={<InterviewResult />}
+                />
             </Routes>
             <Footer />
         </>

@@ -43,7 +43,7 @@ export default function Navbar() {
                         {link.name} 
                     </NavLink>
                 ))}
-                        <button>
+                      
                            {isAuthenticated ? (
                     <button onClick={logoutChange} className="hover:bg-slate-100 dark:hover:bg-purple-950 transition px-4 py-2 border border-purple-600 rounded-md">
                         Logout
@@ -53,7 +53,7 @@ export default function Navbar() {
                         <NavLink to="/login">Sign in</NavLink>
                     </button>
                 )}
-                        </button>
+                        
                 <button className="aspect-square size-10 p-1 items-center justify-center bg-purple-600 hover:bg-purple-700 transition text-white rounded-md flex" onClick={() => setOpenMobileMenu(false)}>
                     <XIcon />
                 </button>

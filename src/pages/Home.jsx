@@ -12,8 +12,10 @@ import Pricing from "../sections/Pricing";
 import { FaqSection } from "../sections/FaqSection";
 
 import { useThemeContext } from "../context/ThemeContext";
+import { useAuth } from "../context/AuthContext";
 
 export default function Page() {
+   const {isAuthenticated} = useAuth()
 
     const { theme } = useThemeContext();
     return (
@@ -41,15 +43,21 @@ export default function Page() {
                     Our latest thoughts, trends, and tools, written to help you learn, build, and grow faster.
                 </p>
                 <div className="flex items-center gap-4 mt-8">
-                   <Link to='/login'>
-                      <button className="bg-purple-600 hover:bg-purple-700 transition text-white rounded-md px-6 h-11">
-                        Get started
-                    </button>
-                   </Link>
+                     {!isAuthenticated && <Link
+                        to="/login"
+                        className={`inline-flex items-center justify-center
+                          bg-purple-600 hover:bg-purple-700
+                            transition text-white rounded-md
+                         px-6 h-11`}
+                    >
+                        Get Started!
+                    </Link>}
+                     <Link to='/ask-ai'>
                     <button className="flex items-center gap-2 border border-purple-900 transition text-slate-600 dark:text-white rounded-md px-6 h-11">
                         <MessageSquare size={18} strokeWidth={1.5} />
-                        <Link to='/ask-ai'>Ask AI</Link>
+                       Ask AI
                     </button>
+                    </Link>
                 </div>
                 <h3 className="text-base text-center text-slate-400 mt-28 pb-14 font-medium">
                     Trusting by leading brands, including —
@@ -85,15 +93,15 @@ export default function Page() {
                     Join thousands of developers preparing for their next interview.
                 </p>
                 <div className="flex items-center gap-4 mt-8">
-                    <Link
+                    {!isAuthenticated && <Link
                         to="/login"
-                        className="inline-flex items-center justify-center
+                        className={`inline-flex items-center justify-center
                           bg-purple-600 hover:bg-purple-700
                             transition text-white rounded-md
-                         px-6 h-11"
+                         px-6 h-11`}
                     >
-                        Get Started
-                    </Link>
+                        Get Started!
+                    </Link>}
                     <button className="border border-purple-900 transition text-slate-600 dark:text-white rounded-md px-6 h-11">
                         Join Plans
                     </button>

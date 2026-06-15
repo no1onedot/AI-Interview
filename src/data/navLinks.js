@@ -8,11 +8,16 @@ export const navLinks = [
         href: "/ask-ai",
     },
     {
-        name: "History",
-        href: "/history",
+        name: "Ai-Interview",
+        href: "/interview-ai",
     },
     {
-        name: "Frequently Asked Questions",
+        name: "History",
+        href: "/history",
+
+    },
+    {
+        name: "FAQs",
         href: "/faq",
     }
 ];

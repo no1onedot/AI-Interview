@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useThemeContext } from "../context/ThemeContext";
 import api from "../utils/api";
@@ -51,6 +51,7 @@ const AskAi = () => {
   "latestAnalysis",
   JSON.stringify(res.data)
 );
+
       
       setFile(null);
 
@@ -68,6 +69,12 @@ const AskAi = () => {
       setLoading(false);
     }
   };
+  useEffect(() => {
+  if(!isAuthenticated) {
+    setResponse(null);
+    localStorage.removeItem("latestAnalysis");
+  }
+}, [isAuthenticated]);
 
   return (
     <div className="relative py-24 w-full h-full items-center justify-center p-4">
@@ -83,14 +90,14 @@ const AskAi = () => {
         {/* Upload Section */}
 
         <div
-          className="flex justify-center gap-10 border-2 border-purple-600
+          className="flex flex-col  sm:flex-row justify-center gap-10 border-2 border-purple-600
           rounded-2xl mx-6 md:mx-16 lg:mx-24 xl:mx-32 py-8
           bg-purple-950/20 backdrop-blur-sm
           hover:border-purple-400 transition-all duration-500"
         >
           <div
-            className="text-purple-500 font-bold text-center
-            text-xl sm:text-4xl flex items-center"
+            className="text-purple-500 font-bold text-center items-center justify-center
+            text-xl sm:text-4xl flex "
           >
             Upload Your Resume
           </div>
@@ -123,9 +130,10 @@ const AskAi = () => {
         {/* File + Submit */}
 
         <div
-          className="flex justify-center gap-10 border-2 border-purple-600
+          className="flex flex-col sm:flex-row justify-center gap-10 border-2 border-purple-600
           rounded-2xl mx-6 md:mx-16 lg:mx-24 xl:mx-32 py-8
-          bg-purple-950/20 backdrop-blur-sm"
+           bg-purple-950/20 backdrop-blur-sm
+          hover:border-purple-400 transition-all duration-500"
         >
           <div
             className="text-center text-gray-600
@@ -139,7 +147,7 @@ const AskAi = () => {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="mt-4 py-2 px-6
+            className="mt-4 py-2 px-6 mx-4
             bg-purple-600 hover:bg-purple-700
             text-white rounded-md transition
             disabled:opacity-50"
@@ -156,16 +164,17 @@ const AskAi = () => {
   <div
     className="mt-8 p-6 border-2 border-purple-600
     rounded-2xl mx-6 md:mx-16 lg:mx-24 xl:mx-32
-    bg-purple-950/20 backdrop-blur-sm space-y-8"
+   space-y-8  bg-purple-950/20 backdrop-blur-sm
+          hover:border-purple-400 transition-all duration-500"
   >
     {/* Summary */}
 
     <div>
-      <h2 className="text-3xl font-bold text-purple-500 mb-4">
+      <h2 className="text-xl sm:text-3xl font-bold text-purple-500 mb-4">
         Resume Summary
       </h2>
 
-      <p className="text-lg text-gray-700 dark:text-gray-300">
+      <p className="text:md sm:text-lg text-gray-700 dark:text-gray-300">
         {response.analysis.summary}
       </p>
     </div>
@@ -173,11 +182,11 @@ const AskAi = () => {
     {/* Strengths */}
 
     <div>
-      <h2 className="text-3xl font-bold text-green-500 mb-4">
+      <h2 className="text-xl sm:text-3xl font-bold text-green-500 mb-4">
         Strengths
       </h2>
 
-      <div className="space-y-3">
+      <div className=" text-md sm:text-lg space-y-3">
         {response.analysis.strengths.map(
           (strength, index) => (
             <div
@@ -194,11 +203,11 @@ const AskAi = () => {
     {/* Weaknesses */}
 
     <div>
-      <h2 className="text-3xl font-bold text-red-500 mb-4">
+      <h2 className="text-xl sm:text-3xl font-bold text-red-500 mb-4">
         Areas For Improvement
       </h2>
 
-      <div className="space-y-3">
+      <div className=" text-md sm:text-lg space-y-3">
         {response.analysis.weaknesses.map(
           (weakness, index) => (
             <div
@@ -215,11 +224,11 @@ const AskAi = () => {
     {/* Questions */}
 
     <div>
-      <h2 className="text-3xl font-bold text-purple-500 mb-4">
+      <h2 className=" text-xl sm:text-3xl font-bold text-purple-500 mb-4">
         Interview Questions
       </h2>
 
-      <div className="space-y-4">
+      <div className="text-md sm:text-lg space-y-4">
         {response.analysis.questions.map(
           (question, index) => (
             <div
